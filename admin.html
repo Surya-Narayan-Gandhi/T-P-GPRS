@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin | T&P Cell GP Raghopur</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="logo.png" alt="Emblem">
+            <h2>TPO SUPER ADMIN</h2>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-link active" onclick="switchTab('dashboard')"><i class="fas fa-th-large"></i> Dashboard Analytics</div>
+            <div class="nav-link" onclick="switchTab('profile')"><i class="fas fa-user-shield"></i> TPO Master Profile</div>
+            
+            <div class="nav-item-label">MANAGEMENT</div>
+            <div class="nav-link" onclick="switchTab('home-cms')"><i class="fas fa-desktop"></i> Home Content (CMS)</div>
+            <div class="nav-link" onclick="switchTab('students')"><i class="fas fa-user-graduate"></i> Student Database</div>
+            <div class="nav-link" onclick="switchTab('coordinators')"><i class="fas fa-users-cog"></i> Manage Coordinators</div>
+            <div class="nav-link" onclick="switchTab('recruiters')"><i class="fas fa-handshake"></i> Recruiter Manage</div>
+            <div class="nav-link" onclick="switchTab('jobs')"><i class="fas fa-briefcase"></i> Job Notifications</div>
+            
+            <div class="nav-item-label">REPORTS</div>
+            <div class="nav-link" onclick="switchTab('results')"><i class="fas fa-file-invoice"></i> Result Processing</div>
+            <div class="nav-link" onclick="switchTab('export')"><i class="fas fa-file-excel"></i> Export Master Data</div>
+            
+            <div class="nav-link" style="margin-top:30px; color: #fb7185;" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout System
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="top-bar">
+    <div class="breadcrumb" id="tab-title">Dashboard Overview</div>
+    
+    <div class="admin-meta">
+        <img id="top-admin-photo" 
+             src="https://ui-avatars.com/api/?name=Ashish+Keshav&background=002e5d&color=fff" 
+             alt="Admin">
+        
+        <div class="admin-info">
+            <p id="top-admin-name" class="admin-name">Ashish N. Keshav</p>
+            <small id="top-admin-role" class="admin-role">Super Admin Access</small>
+        </div>
+    </div>
+</div>
+
+        <div class="scroll-area">
+            <!-- ================== DASHBOARD ================== -->
+            <!-- ================== DASHBOARD TAB (Fixed Charts) ================== -->
+<div id="tab-dashboard" class="tab-content active">
+
+    <div class="ana-container">
+
+        <!-- Overview Cards -->
+        <div class="ana-stats-grid">
+            <div class="ana-card">
+                <div class="ana-card-icon icon-total"><i class="fas fa-users"></i></div>
+                <div class="ana-card-info">
+                    <h4>Total Students</h4>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+            </div>
+            <div class="ana-card">
+                <div class="ana-card-icon icon-placed"><i class="fas fa-user-check"></i></div>
+                <div class="ana-card-info">
+                    <h4>Placed Students</h4>
+                    <h2 id="totalPlaced">0</h2>
+                </div>
+            </div>
+            <div class="ana-card">
+                <div class="ana-card-icon icon-unplaced"><i class="fas fa-user-slash"></i></div>
+                <div class="ana-card-info">
+                    <h4>Unplaced Students</h4>
+                    <h2 id="totalUnplaced">0</h2>
+                </div>
+            </div>
+            <div class="ana-card">
+                <div class="ana-card-icon icon-comp"><i class="fas fa-building"></i></div>
+                <div class="ana-card-info">
+                    <h4>Total Companies</h4>
+                    <h2 id="totalCompanies">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Panel -->
+        <div class="ana-filter-card">
+            <div class="ana-filter-grid">
+                <div class="ana-input-group"><label>Branch</label><select id="filterBranch"></select></div>
+                <div class="ana-input-group"><label>Batch</label><select id="filterBatch"></select></div>
+                <div class="ana-input-group"><label>Company</label><select id="filterCompany"></select></div>
+                <div class="ana-input-group"><label>Year</label>
+                    <select id="filterYear">
+                        <option value="">All Years</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                    </select>
+                </div>
+                <button class="btn-ana btn-primary" onclick="applyFilters()">Apply Filters</button>
+                <button class="btn-ana btn-export" onclick="resetFilters()">Reset</button>
+            </div>
+        </div>
+
+        <!-- Charts - FIXED with proper wrapper -->
+        <div class="ana-charts-grid">
+            <div class="chart-box">
+                <h4>Branch-wise Placements</h4>
+                <div class="canvas-wrapper"><canvas id="branchChart"></canvas></div>
+            </div>
+            <div class="chart-box">
+                <h4>Placed vs Unplaced</h4>
+                <div class="canvas-wrapper"><canvas id="pieChart"></canvas></div>
+            </div>
+            <div class="chart-box">
+                <h4>Year-wise Placement Trend</h4>
+                <div class="canvas-wrapper"><canvas id="lineChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Main Table -->
+        <div class="card">
+            <div class="ana-card-header">
+                <h3>Individual Placement Insights</h3>
+                <button class="btn-ana btn-export" onclick="exportData()">
+                    <i class="fas fa-file-excel"></i> Export to Excel
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="ana-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Branch</th>
+                            <th>Batch</th>
+                            <th>Year</th>
+                            <th>Company</th>
+                            <th>CTC (LPA)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mainAnalyticsTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Summary Tables -->
+        <div class="ana-charts-grid">
+            <div class="chart-box" style="align-items:flex-start; text-align:left;">
+                <h4>Branch Analytics</h4>
+                <table class="ana-table" id="branchTable"></table>
+            </div>
+            <div class="chart-box" style="align-items:flex-start; text-align:left;">
+                <h4>Company-wise Hires</h4>
+                <table class="ana-table" id="companyTable"></table>
+            </div>
+            <div class="chart-box" style="align-items:flex-start; text-align:left;">
+                <h4>Batch Analytics</h4>
+                <table class="ana-table" id="batchTable"></table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+            <!-- ================== PROFILE TAB ================== -->
+            <div id="tab-profile" class="tab-content">
+               
+    <div class="prof-container">
+        
+        <!-- Professional Header -->
+        <div class="prof-header-card">
+            <div class="prof-avatar-wrapper">
+                <img id="prof-preview-img" 
+                     src="https://ui-avatars.com/api/?name=Ashish+Keshav&background=002e5d&color=fff" 
+                     alt="TPO Photo">
+                <div class="upload-btn-wrapper">
+                    <label for="prof-img-input" class="upload-circle-btn">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                    <input type="file" id="prof-img-input" accept="image/*" onchange="previewProfileImage(this)">
+                </div>
+            </div>
+            <div class="prof-info-text">
+                <h2 id="display-prof-name">Ashish N. Keshav</h2>
+                <p id="display-prof-designation">Training & Placement Officer</p>
+                <small id="display-prof-email">your.email@example.com</small>
+            </div>
+        </div>
+
+        <div class="settings-card">
+            <div class="section-title">TPO Master Profile</div>
+            
+            <div class="form-grid-modern">
+
+                <div class="input-box-modern">
+                    <label>Full Name <span style="color:#ef4444;">*</span></label>
+                    <input type="text" id="prof-name" placeholder="Enter Full Name">
+                </div>
+
+                <div class="input-box-modern">
+                    <label>User ID (Email Address) <span style="color:#ef4444;">*</span></label>
+                    <input type="email" id="prof-email" placeholder="Enter any email (this will be your login ID)">
+                    <small style="color:#64748b;">Any valid email can be used as User ID</small>
+                </div>
+
+                <div class="input-box-modern">
+                    <label>Designation</label>
+                    <input type="text" id="prof-designation" placeholder="e.g. Training & Placement Officer">
+                </div>
+
+                <div class="input-box-modern">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="prof-mobile" placeholder="+91 9876543210">
+                </div>
+
+                <div class="input-box-modern">
+                    <label>Highest Qualification</label>
+                    <input type="text" id="prof-qualification" placeholder="M.Tech, MBA, Ph.D etc.">
+                </div>
+
+                <div class="input-box-modern">
+                    <label>Experience (Years)</label>
+                    <input type="number" id="prof-experience" placeholder="e.g. 8">
+                </div>
+
+                <div class="input-box-modern">
+                    <label>LinkedIn Profile (Optional)</label>
+                    <input type="url" id="prof-linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                </div>
+            </div>
+
+            <!-- Password Section -->
+            <div class="section-title" style="margin-top: 35px;">Security Settings</div>
+            <div class="form-grid-modern">
+                <div class="input-box-modern">
+                    <label>New Password</label>
+                    <input type="password" id="prof-new-pass" placeholder="Minimum 8 characters">
+                </div>
+                <div class="input-box-modern">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="prof-confirm-pass" placeholder="Re-enter new password">
+                </div>
+            </div>
+
+            <button class="btn-update-prof" onclick="saveTPOProfile()">
+                <i class="fas fa-save"></i> Save Profile Changes
+            </button>
+
+            <p style="text-align: center; margin-top: 20px; font-size: 13px; color: #64748b;">
+                Forgot Password? <span onclick="forgotPassword()" style="color: var(--gov-blue); cursor: pointer; text-decoration: underline;">Reset via Email</span>
+            </p>
+        </div>
+    </div>
+</div>
+            </div>
+
+            <!-- ================== HOME CMS TAB ================== -->
+<div id="tab-home-cms" class="tab-content">
+    <div class="cms-main-container">
+        <div class="cms-header-sticky">
+            <div class="header-info">
+                <h1><i class="fas fa-database"></i> T&P Command Center</h1>
+                <p>Full Control: Add, Edit, Delete & Export Homepage Content</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-ui btn-export" onclick="exportCMStoCSV()">
+                    <i class="fas fa-file-csv"></i> Export CSV
+                </button>
+                <button class="btn-ui btn-export" onclick="exportCMStoPDF()">
+                    <i class="fas fa-file-pdf"></i> Export Data PDF
+                </button>
+                <button class="publish-btn-main" onclick="saveMasterCMS()">
+                    <i class="fas fa-cloud-upload-alt"></i> PUBLISH LIVE
+                </button>
+            </div>
+        </div>
+
+        <div class="cms-content-grid">
+            
+            <div class="cms-section-card">
+                <div class="cms-card-header"><i class="fas fa-image"></i> 1. Hero Section (Visuals)</div>
+                <div class="cms-card-body">
+                    <div class="cms-input-group"><label>Hero Main Heading</label><input type="text" id="cms-hero-h"></div>
+                    <div class="cms-input-group"><label>Hero Sub-Text</label><input type="text" id="cms-hero-s"></div>
+                    <div class="cms-input-group"><label>Background Image</label><input type="file" onchange="cmsFileHandler('heroBg', this)"></div>
+                    <div class="preview-box" id="preview-heroBg"></div>
+                    <div class="card-actions">
+                        <button class="btn-save" onclick="saveSection('hero')">Save</button>
+                        <button class="btn-edit" onclick="editSection('hero')">Edit</button>
+                        <button class="btn-delete" onclick="deleteSection('hero')">Delete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cms-section-card">
+                <div class="cms-card-header"><i class="fas fa-percent"></i> 2. Live Stats Control</div>
+                <div class="cms-card-body grid-2">
+                    <div class="cms-input-group"><label>Total Placed</label><input type="number" id="cms-s-placed"></div>
+                    <div class="cms-input-group"><label>Hiring Partners</label><input type="number" id="cms-s-comp"></div>
+                    <div class="cms-input-group"><label>Highest LPA</label><input type="text" id="cms-s-high"></div>
+                    <div class="cms-input-group"><label>Average LPA</label><input type="text" id="cms-s-avg"></div>
+                    <div class="card-actions full-width-action">
+                        <button class="btn-save" onclick="saveSection('stats')">Save</button>
+                        <button class="btn-edit" onclick="editSection('stats')">Edit</button>
+                        <button class="btn-delete" onclick="deleteSection('stats')">Delete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cms-section-card full-row">
+                <div class="cms-card-header"><i class="fas fa-user-shield"></i> 3. Leadership Messages</div>
+                <div class="cms-card-body grid-2">
+                    <div class="leader-form">
+                        <strong>Principal's Desk</strong>
+                        <input type="text" id="cms-p-name" placeholder="Name">
+                        <textarea id="cms-p-msg" placeholder="Message"></textarea>
+                        <input type="file" onchange="cmsFileHandler('pPhoto', this)">
+                        <div class="preview-box" id="preview-pPhoto"></div>
+                    </div>
+                    <div class="leader-form">
+                        <strong>TPO's Desk</strong>
+                        <input type="text" id="cms-t-name" placeholder="Name">
+                        <textarea id="cms-t-msg" placeholder="Message"></textarea>
+                        <input type="file" onchange="cmsFileHandler('tPhoto', this)">
+                        <div class="preview-box" id="preview-tPhoto"></div>
+                    </div>
+                    <div class="card-actions full-width-action">
+                        <button class="btn-save" onclick="saveSection('leadership')">Save</button>
+                        <button class="btn-edit" onclick="editSection('leadership')">Edit</button>
+                        <button class="btn-delete" onclick="deleteSection('leadership')">Delete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cms-section-card full-row">
+                <div class="cms-card-header flex-between">
+                    <span><i class="fas fa-graduation-cap"></i> 4. Placed Students Management</span>
+                    <button class="btn-add-sm" onclick="openCMSModal('placed')">+ New Entry</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="cms-custom-table">
+                        <thead><tr><th>Photo</th><th>Student & Branch</th><th>Company</th><th>LPA</th><th>Actions</th></tr></thead>
+                        <tbody id="cms-list-placed"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cms-section-card full-row">
+                <div class="cms-card-header flex-between">
+                    <span><i class="fas fa-users"></i> 5. TPO Team & Coordinators</span>
+                    <button class="btn-add-sm" onclick="openCMSModal('team')">+ New Member</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="cms-custom-table">
+                        <thead><tr><th>Photo</th><th>Member Info</th><th>Role</th><th>Contact</th><th>Actions</th></tr></thead>
+                        <tbody id="cms-list-team"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cms-section-card">
+                <div class="cms-card-header flex-between">
+                    <span><i class="fas fa-handshake"></i> 6. Recruiters</span>
+                    <button class="btn-add-sm" onclick="openCMSModal('recruiter')">+ Add Logo</button>
+                </div>
+                <div id="cms-list-rec" class="cms-pill-container"></div>
+            </div>
+
+            <div class="cms-section-card">
+                <div class="cms-card-header flex-between">
+                    <span><i class="fas fa-images"></i> 7. Gallery & Captions</span>
+                    <button class="btn-add-sm" onclick="openCMSModal('gallery')">+ Add Photo</button>
+                </div>
+                <div id="cms-list-gallery" class="cms-pill-container"></div>
+            </div>
+
+        </div>
+    </div>
+    
+</div>
+<div id="cmsMasterModal" class="modal-ui-overlay" style="display: none;">
+    <div class="modal-box-ui">
+        <div class="modal-header-ui">
+            <h3 id="modal-title">Entry Details</h3>
+            <span class="modal-close" onclick="closeCMSModal()">&times;</span>
+        </div>
+        <div class="modal-body-ui" id="modal-body">
+            </div>
+        <div class="modal-footer-ui">
+            <button class="btn-cancel" onclick="closeCMSModal()">Cancel</button>
+            <button class="btn-save" id="modal-save-btn">Confirm & Save</button>
+        </div>
+    </div>
+</div>
+   <!-- ==================END HOME CMS TAB ================== -->
+            <!-- ================== STUDENTS TAB ================== -->
+   <div id="tab-students" class="tab-content">
+    
+    <div class="stu-inner-nav">
+        <button class="stu-tab-btn active" onclick="switchStuTab('analytics', this)"><i class="fas fa-chart-pie"></i> Analytics</button>
+        <button class="stu-tab-btn" onclick="switchStuTab('pending', this)"><i class="fas fa-user-clock"></i> New Signups <span id="badge-pending" class="badge-red">0</span></button>
+        <button class="stu-tab-btn" onclick="switchStuTab('master', this)"><i class="fas fa-database"></i> Master DB</button>
+        <button class="stu-tab-btn" onclick="switchStuTab('add', this)"><i class="fas fa-user-plus"></i> Add / Bulk Upload</button>
+        <button class="stu-tab-btn" onclick="switchStuTab('history', this)"><i class="fas fa-history"></i> Placement History</button>
+    </div>
+
+    <div class="stu-master-wrapper">
+        
+        <div id="stu-tab-analytics" class="stu-tab-pane active">
+            <div class="pro-stats-container">
+                <div class="stat-card-glass total">
+                    <div class="card-icon"><i class="fas fa-users-viewfinder"></i></div>
+                    <div class="card-info"><p class="label">Total Registered</p><h2 id="count-total" class="value">0</h2></div>
+                </div>
+                <div class="stat-card-glass placed">
+                    <div class="card-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="card-info"><p class="label">Successfully Placed</p><h2 id="count-placed" class="value">0</h2></div>
+                </div>
+                <div class="stat-card-glass pending">
+                    <div class="card-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="card-info"><p class="label">Pending Verification</p><h2 id="count-verify" class="value">0</h2></div>
+                </div>
+            </div>
+            <div class="pro-charts-grid mt-20">
+                <div class="chart-box-premium">
+                    <div class="chart-header"><h5><i class="fas fa-chart-pie"></i> Branch-wise Placements</h5></div>
+                    <div class="chart-wrapper"><canvas id="stuBranchPieChart"></canvas></div>
+                </div>
+                <div class="chart-box-premium">
+                    <div class="chart-header"><h5><i class="fas fa-list-alt"></i> Recent Activity Log</h5></div>
+                    <ul class="activity-log-list" id="stu-activity-log"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="stu-tab-pending" class="stu-tab-pane">
+            <div class="pro-table-card">
+                <div class="card-header"><h3><i class="fas fa-user-clock"></i> Pending Verifications</h3></div>
+                <div class="table-scroll-container">
+                    <table class="pro-data-table">
+                        <thead><tr><th>Name & Email</th><th>Branch</th><th>Roll No</th><th>Passing Year</th><th>Actions</th></tr></thead>
+                        <tbody id="stu-pending-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="stu-tab-master" class="stu-tab-pane">
+            <div class="pro-action-bar">
+                <div class="pro-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="f-search" placeholder="Search Name or Roll No..." onkeyup="renderMasterDB()">
+                </div>
+                <div class="action-right">
+                    <select id="f-branch" onchange="renderMasterDB()" class="select-pro">
+                        <option value="">All Branches</option><option value="CSE">CSE</option><option value="Civil">Civil</option><option value="Electrical">Electrical</option><option value="Mechanical">Mechanical</option>
+                    </select>
+                    <select id="f-status" onchange="renderMasterDB()" class="select-pro">
+                        <option value="">All Status</option><option value="Placed">Placed</option><option value="Pending">Unplaced</option><option value="Blocked">Blocked</option>
+                    </select>
+                    <div class="btn-group-pro">
+                        <button class="btn-pro primary" onclick="exportMasterCSV()"><i class="fas fa-file-excel"></i> Export</button>
+                        <button class="btn-pro secondary" onclick="alert('Zip download requires backend integration.')"><i class="fas fa-file-archive"></i> Resumes</button>
+                        <button class="btn-pro secondary" style="background:#f59e0b; color:white; border:none;" onclick="openBroadcastModal()"><i class="fas fa-bullhorn"></i> Notice</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-table-card mt-20">
+                <div class="table-scroll-container">
+                    <table class="pro-data-table">
+                        <thead><tr><th>Profile</th><th>Roll No & Branch</th><th>CGPA / Backlogs</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="stu-master-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    <div id="stu-tab-add" class="stu-tab-pane">
+    <div class="grid-2">
+        <div class="card" style="padding:30px; text-align:center; border:2px dashed #cbd5e1;">
+            <i class="fas fa-file-excel text-green" style="font-size: 50px; margin-bottom:15px;"></i>
+            <h3>Bulk Upload Students</h3>
+            <p class="text-muted" style="font-size:13px; margin:10px 0;">Upload .xlsx or .csv file to add multiple students.</p>
+            
+            <button class="btn-pro secondary" style="margin:10px auto;" onclick="downloadStudentTemplate()">
+                <i class="fas fa-download"></i> Download Template
+            </button>
+            
+            <input type="file" id="bulk-excel-input" accept=".xlsx, .xls, .csv" style="margin:20px auto; display:block;">
+            
+            <button class="btn-pro primary" style="margin:auto;" onclick="handleBulkUpload()">
+                <i class="fas fa-upload"></i> Upload & Process Data
+            </button>
+            <div id="upload-status" style="margin-top:10px; font-weight:bold;"></div>
+        </div>
+
+        <div class="card" style="padding:25px;">
+            <h3>Add Single Student</h3>
+            <form id="single-add-form" style="display:flex; flex-direction:column; gap:12px; margin-top:15px;">
+                </form>
+        </div>
+    </div>
+</div>
+
+        <div id="stu-tab-history" class="stu-tab-pane">
+            <div class="pro-table-card">
+                <div class="card-header"><h3><i class="fas fa-award"></i> Company Selection History</h3></div>
+                <div class="table-scroll-container">
+                    <table class="pro-data-table">
+                        <thead><tr><th>Student Name</th><th>Roll & Branch</th><th>Company Selected</th><th>Package (CTC)</th><th>Date</th></tr></thead>
+                        <tbody id="stu-history-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="viewProfileModal" class="modal-ui-overlay">
+    <div class="modal-box-ui" style="max-width: 700px;">
+        <div class="modal-header-ui"><h3>Student 360° Profile</h3><span class="modal-close" onclick="closeModals()">×</span></div>
+        <div class="modal-body-ui" id="full-profile-content" style="max-height: 70vh; overflow-y: auto;">
+            </div>
+    </div>
+</div>
+
+<div id="editOverrideModal" class="modal-ui-overlay">
+    <div class="modal-box-ui">
+        <div class="modal-header-ui"><h3 style="color:#f59e0b;"><i class="fas fa-exclamation-triangle"></i> Super Admin Override</h3><span class="modal-close" onclick="closeModals()">×</span></div>
+        <div class="modal-body-ui">
+            <form id="override-form" class="grid-2">
+                <input type="hidden" id="ov-email">
+                <div style="grid-column:1/-1;"><label>Full Name</label><input type="text" id="ov-name" class="input-field-pro" style="width:100%; border:1px solid #ccc; padding:8px;"></div>
+                <div><label>Roll No</label><input type="text" id="ov-roll" class="input-field-pro" style="width:100%; border:1px solid #ccc; padding:8px;"></div>
+                <div><label>Branch</label><input type="text" id="ov-branch" class="input-field-pro" style="width:100%; border:1px solid #ccc; padding:8px;"></div>
+                <div><label>CGPA</label><input type="text" id="ov-cgpa" class="input-field-pro" style="width:100%; border:1px solid #ccc; padding:8px;"></div>
+                <div><label>Active Backlogs</label><input type="number" id="ov-backlogs" class="input-field-pro" style="width:100%; border:1px solid #ccc; padding:8px;"></div>
+                <div><label>Placement Status</label>
+                    <select id="ov-status" class="input-field-pro" style="width:100%; border:1px solid #ccc; padding:8px;">
+                        <option value="Pending">Pending</option><option value="Placed">Placed</option>
+                    </select>
+                </div>
+                <div><label>Company (If Placed)</label><input type="text" id="ov-company" class="input-field-pro" style="width:100%; border:1px solid #ccc; padding:8px;"></div>
+                <div><label>Package (LPA)</label><input type="text" id="ov-ctc" class="input-field-pro" style="width:100%; border:1px solid #ccc; padding:8px;"></div>
+                <div style="grid-column:1/-1;"><button type="submit" class="btn-pro primary" style="width:100%; justify-content:center;">Force Update Data</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="broadcastModal" class="modal-ui-overlay">
+    <div class="modal-box-ui">
+        <div class="modal-header-ui"><h3>Broadcast Notice</h3><span class="modal-close" onclick="closeModals()">×</span></div>
+        <div class="modal-body-ui">
+            <input type="text" id="bc-title" placeholder="Notice Title" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #ccc;">
+            <textarea id="bc-msg" placeholder="Type your urgent message here..." rows="4" style="width:100%; padding:10px; border:1px solid #ccc;"></textarea>
+            <button class="btn-pro primary" style="width:100%; margin-top:10px; justify-content:center;" onclick="sendBroadcast()">Send to All Students</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ================== End STUDENTS TAB ================== -->
+            <!-- ================== COORDINATORS TAB ================== -->
+            <div id="tab-coordinators" class="tab-content">
+                <!-- Coordinators content -->
+            </div>
+
+            <!-- ================== RECRUITERS TAB ================== -->
+            <div id="tab-recruiters" class="tab-content">
+                <!-- Recruiters content -->
+            </div>
+
+            <!-- ================== RESULTS TAB ================== -->
+    
+            <!-- ================== JOBS TAB ================== -->
+            <div id="tab-jobs" class="tab-content">
+                <!-- Jobs content -->
+            </div>
+
+            <!-- ================== EXPORT TAB ================== -->
+            <div id="tab-export" class="tab-content">
+                <!-- Export content -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals here -->
+
+    <script src="admin.js"></script>
+</body>
+</html>

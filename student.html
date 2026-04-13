@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | GP Raghopur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-user-graduate logo-icon"></i>
+            <h2>T&P Student Portal</h2>
+            <button class="close-btn mobile-only" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="#" onclick="openEditModal()"><i class="fas fa-user-edit"></i> Update Profile</a></li>
+            <li><a href="#"><i class="fas fa-briefcase"></i> Job Openings</a></li>
+        </ul>
+        <div class="sidebar-bottom">
+            <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <header class="topbar">
+            <div class="nav-left">
+                <button class="menu-btn mobile-only" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="page-title">Welcome, <span id="display-first-name">Student</span>!</div>
+            </div>
+            <div class="nav-right">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Student&background=003366&color=fff" id="nav-avatar" class="avatar">
+                    <div class="user-info hidden-mobile">
+                        <strong id="display-nav-name">Student Name</strong>
+                        <span id="display-nav-roll">Roll No</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-container">
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-building stat-icon" style="color: #003366;"></i>
+                    <div class="stat-info">
+                        <h3 id="display-stat-applied">0</h3>
+                        <p>Applied Jobs</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-award stat-icon" style="color: #a50000;"></i>
+                    <div class="stat-info">
+                        <h3 id="display-stat-status" style="color: #a50000;">Pending</h3>
+                        <p>Placement Status</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line stat-icon" style="color: #ffcc00;"></i>
+                    <div class="stat-info">
+                        <h3 id="display-stat-cgpa">0.00</h3>
+                        <p>Current CGPA</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                
+                <div class="card profile-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-id-card"></i> My Profile</h3>
+                        <button class="btn-outline-sm" onclick="openEditModal()">Edit Profile</button>
+                    </div>
+                    
+                    <div class="profile-header-main">
+                        <img src="" id="p-photo-large" class="profile-large-img" alt="Profile">
+                        <div>
+                            <h2 id="p-name">-</h2>
+                            <p id="p-roll" class="text-muted">-</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-details mt-20">
+                        <div class="detail-row"><span>Email</span> <strong id="p-email">-</strong></div>
+                        <div class="detail-row"><span>Branch</span> <strong id="p-branch">-</strong></div>
+                        <div class="detail-row"><span>Phone No.</span> <strong id="p-phone">-</strong></div>
+                        <div class="detail-row"><span>Father's Name</span> <strong id="p-father">-</strong></div>
+                        <div class="detail-row"><span>Father's Phone No.</span> <strong id="p-phone">-</strong></div>
+                        <div class="detail-row"><span>Mother's Name</span> <strong id="p-mother">-</strong></div>
+                        <div class="detail-row"><span>LinkedIn</span> <strong id="p-linkedin">-</strong></div>
+                        <div class="detail-row"><span>Skills</span> <strong id="p-skills">-</strong></div>
+                        <div class="detail-row"><span>Resume</span> <strong id="p-resume">-</strong></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card status-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-briefcase"></i> Current Status</h3>
+                        </div>
+                        <div class="status-box" id="placement-banner">
+                            <h2 id="p-status">Pending</h2>
+                            <p id="p-company-details">Currently in placement process.</p>
+                        </div>
+                        <div class="info-alert mt-20">
+                            <i class="fas fa-info-circle"></i> Note: Status and Selection History are updated strictly by the TPO Admin.
+                        </div>
+                    </div>
+
+                    <div class="card mt-20">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> Selection History</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Company</th>
+                                        <th>Date</th>
+                                        <th>Package</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-body">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeEditModal()">×</span>
+            <h2>Update Profile Details</h2>
+            <p style="font-size: 13px; color: #666; margin-bottom: 20px;">This data will instantly sync with the Admin Database.</p>
+            
+            <form id="profile-form">
+                <div class="form-grid">
+                    <div><label>Phone Number</label><input type="tel" id="edit-phone" placeholder="Mobile number"></div>
+                    <div><label>Current CGPA</label><input type="number" step="0.01" max="10" id="edit-cgpa" placeholder="e.g. 8.5"></div>
+                    <div><label>Father's Name</label><input type="text" id="edit-father" placeholder="Father's Name"></div>
+                    <div><label>Father's Phone Number</label><input type="tel" id="edit-phone" placeholder="Mobile number"></div>
+                    <div><label>Mother's Name</label><input type="text" id="edit-mother" placeholder="Mother's Name"></div>
+                    <div style="grid-column: 1 / -1;"><label>LinkedIn URL</label><input type="url" id="edit-linkedin" placeholder="https://linkedin.com/in/yourprofile"></div>
+                    <div style="grid-column: 1 / -1;"><label>Technical Skills</label><input type="text" id="edit-skills" placeholder="Java, Python, AutoCAD, etc."></div>
+                    <div><label>Profile Photo</label><input type="file" id="edit-photo" accept="image/*"></div>
+                    <div><label>Resume (PDF)</label><input type="file" id="edit-resume" accept=".pdf"></div>
+                </div>
+                <button type="submit" class="btn-primary mt-20" style="width:100%">Save & Sync to Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="student.js"></script>
+</body>
+</html>
